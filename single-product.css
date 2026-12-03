@@ -1,0 +1,620 @@
+/* =========================================================
+   United Dairy — Single Product page
+   Plain, standalone CSS. No Elementor classes/variables involved
+   anywhere — every selector below targets a real class that
+   exists in the new PHP template, and every rule is a normal
+   CSS property (no custom-property plumbing required).
+   Breakpoints kept consistent with the rest of the site:
+   mobile  <= 767px
+   desktop >= 768px
+========================================================= */
+.single.single-product .site-content,.single.single-product .content-area,.single.single-product .site-main{
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100%;
+}
+/* ---------- Base / reset ---------- */
+.ud-product * { box-sizing: border-box; }
+.ud-product img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    mix-blend-mode: multiply;
+    max-height: 350px;
+}
+.ud-product img.ud-recovery-image{
+    mix-blend-mode: unset;
+    max-height: unset;
+}
+.ud-product h1, .ud-product h2, .ud-product h3 { margin: 0; }
+.ud-product p { margin: 0 0 10px 0; }
+.ud-product p:last-child { margin-bottom: 0; }
+.ud-product a { text-decoration: none; }
+
+.ud-product-content { width: 100%; overflow-x: hidden; }
+
+/* generic "boxed" helper: centers content and caps its width */
+.ud-boxed {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* =========================================================
+   TOP ROW — gallery (left) + hero banner (right)
+========================================================= */
+.ud-top-row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+@media (max-width: 767px) {
+    .ud-top-row { flex-direction: column; }
+}
+
+/* -- gallery column -- */
+.ud-gallery-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 50%;
+    padding: 40px 20px 30px;
+    background-color: #F0F0F0;
+    text-align: center;
+}
+@media (max-width: 767px) {
+    .ud-gallery-col { width: 100%; }
+}
+
+.ud-gallery-image-wrap { width: 100%; display: flex; justify-content: center; }
+.ud-gallery-slider { position: relative; max-width: 35%; }
+.ud-gallery-main-img { display: block; margin: 0 auto; width: 100%; transition: opacity .15s ease; }
+@media (max-width: 767px) {
+    .ud-gallery-slider { max-width: 60%; }
+}
+
+.ud-gallery-title {
+    margin-top: 20px;
+    font-family: "Poppins", sans-serif;
+    font-size: 35px;
+    font-weight: 700;
+    color: #01529D;
+}
+
+.ud-gallery-button:empty { display: none; }
+
+.ud-gallery-arrows {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+}
+.ud-gallery-prev, .ud-gallery-next {
+    cursor: pointer;
+    user-select: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #01529D;
+    color: #01529D;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    background: #fff;
+    transition: background-color .15s ease, color .15s ease;
+}
+.ud-gallery-prev:hover, .ud-gallery-next:hover {
+    background-color: #01529D;
+    color: #fff;
+}
+
+/* -- hero column -- */
+.ud-hero-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 50%;
+    padding: 60px 20px;
+    background-color: #01529D;
+    text-align: center;
+}
+@media (max-width: 767px) {
+    .ud-hero-col { width: 100%; padding: 40px 20px; }
+}
+
+.ud-hero-heading {
+    font-family: "Poppins", sans-serif;
+    font-size: 60px;
+    font-weight: 600;
+    line-height: 64px;
+    color: #FFFFFF;
+}
+@media (max-width: 767px) {
+    .ud-hero-heading { font-size: 35px; line-height: 42px; }
+}
+
+.ud-hero-col {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #FFFFFF ;
+    
+}
+.ud-hero-col p{
+    max-width: 560px;
+    color: #FFFFFF ;
+}
+
+/* =========================================================
+   TRUST / ICON BOX ROW
+========================================================= */
+.ud-trust-row {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 60px 20px 20px;
+}
+
+.ud-trust-row-inner {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 40px 20px;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.ud-trust-item {
+    display: flex;
+    flex: 1 1 280px;
+}
+
+.ud-icon-box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+}
+
+.ud-icon-box-icon {
+    width: 80px;
+    height: 80px;
+}
+.ud-icon-box-icon svg { width: 100%; height: 100%; }
+.ud-icon-box-icon--blue svg  { fill: #368BC1; }
+.ud-icon-box-icon--red svg   { fill: #C71E1E; }
+.ud-icon-box-icon--green svg { fill: #1CB60E; }
+
+.ud-icon-box-title {
+    font-family: "Roboto Slab", serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #0E0E0F;
+    margin-bottom: 10px;
+}
+
+.ud-icon-box-desc {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #0E0E0F;
+}
+
+
+/* =========================================================
+   NUTRITION FACTS
+========================================================= */
+.ud-nutrition-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 50px 20px 30px;
+}
+.ud-nutrition-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.ud-divider { width: 100%; border: none; }
+.ud-divider--thin  { border-top: 1px solid #0000003D; margin: 0 0 15px 0; }
+.ud-divider--thick { border-top: 2px solid #000000; margin: 15px 0; }
+
+.ud-section-heading {
+    margin-top: 10px;
+    font-family: "Roboto Slab", serif;
+    font-size: 30px;
+    font-weight: 600;
+    color: #0E0E0F;
+    text-align: left;
+}
+
+.ud-nutrition-summary {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #0E0E0F;
+}
+.ud-nutrition-summary ol { margin: 10px 0; padding-left: 20px; }
+
+.ud-nutrition-table-wrap {
+    width: 100%;
+    border: 1px solid #E4E4E4;
+    overflow-x: auto;
+}
+.ud-nutrition-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+}
+.ud-nutrition-th {
+    text-align: left;
+    border: 1px solid #E4E4E4;
+    color: #FFFFFF;
+    font-weight: 400;
+    padding: 10px;
+    background-color: #01529D;
+}
+.ud-nutrition-td {
+    border: 1px solid #E4E4E4;
+    text-align: left;
+    padding: 10px;
+    font-weight: 400;
+    color: #1A1A1A;
+}
+.ud-nutrition-table tbody tr:nth-child(odd)  td { background-color: #FFFFFF; }
+.ud-nutrition-table tbody tr:nth-child(even) td { background-color: #F3F3F3; }
+
+
+/* =========================================================
+   ACCORDIONS — shared by Product Quality + Business Inquiries
+========================================================= */
+.ud-faq-section, .ud-business-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 40px 20px 20px;
+}
+.ud-business-section { padding: 40px 20px 60px; }
+
+.ud-faq-inner, .ud-business-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.ud-accordion { display: flex; flex-direction: column; margin-top: 10px; }
+
+.ud-accordion-item { border-bottom: none; }
+.ud-accordion-item summary::-webkit-details-marker { display: none; }
+.ud-accordion-item summary { list-style: none; }
+
+.ud-accordion-item-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 2px solid #0E0E0F;
+    border-bottom: 2px solid #0E0E0F;
+    padding: 15px 0;
+    cursor: pointer;
+}
+/* avoid a doubled border where two open/closed items sit back-to-back */
+.ud-accordion-item + .ud-accordion-item .ud-accordion-item-title { border-top: none; }
+
+.ud-accordion-item-title-text {
+    font-family: "Roboto Slab", serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: #0E0E0F;
+}
+
+.ud-accordion-item-title-icon {
+    font-size: 20px;
+    line-height: 1;
+    color: #0E0E0F;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+.ud-accordion-item-title-icon::before { content: "+"; }
+.ud-accordion-item[open] > .ud-accordion-item-title .ud-accordion-item-title-icon::before { content: "\2212"; }
+
+.ud-accordion-item-content {
+    padding: 15px 0;
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #0E0E0F;
+}
+.ud-accordion-item-content a { color: #01529D; text-decoration: underline; }
+
+
+/* =========================================================
+   EMPLOYMENT
+========================================================= */
+.ud-employment-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 60px 20px 80px;
+    background-color: #F0F0F0;
+}
+.ud-employment-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    text-align: center;
+}
+.ud-section-heading-lg {
+    font-family: "Roboto Slab", serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: #0E0E0F;
+}
+.ud-employment-text {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #0E0E0F;
+}
+
+
+/* =========================================================
+   RECOVERY BANNER (text + image, 50/50)
+========================================================= */
+.ud-recovery-row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+}
+@media (max-width: 767px) {
+    .ud-recovery-row { flex-direction: column; }
+}
+
+.ud-recovery-text-col {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 50%;
+    padding: 80px 60px;
+    background-color: #01529D;
+}
+@media (max-width: 767px) {
+    .ud-recovery-text-col { padding: 40px 20px; }
+}
+
+.ud-recovery-heading {
+    font-family: "Poppins", sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    text-transform: capitalize;
+    line-height: 80px;
+    color: #FFFFFF;
+    text-align: center;
+}
+@media (max-width: 767px) {
+    .ud-recovery-heading { font-size: 35px; line-height: 50px; }
+}
+
+.ud-recovery-image-col {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    background-color: #01529D;
+}
+.ud-recovery-image { width: 600px; max-width: 100%; }
+
+
+/* =========================================================
+   PERFORMANCE BANNER (full-bleed background image + overlay)
+========================================================= */
+.ud-performance-banner {
+    position: relative;
+    display: flex;
+    min-height: 550px;
+    background-color: #F0F0F0;
+    background-image: url("https://dev.uniteddairymilk.com/wp-content/uploads/2026/02/New-Years-2-copy.jpg");
+    background-position: top center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.ud-performance-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+.ud-performance-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 60px;
+    text-align: center;
+}
+@media (max-width: 767px) {
+    .ud-performance-inner { padding: 20px; }
+}
+
+.ud-performance-heading {
+    font-family: "Poppins", sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    text-transform: capitalize;
+    line-height: 80px;
+    color: #FFFFFF;
+}
+@media (max-width: 767px) {
+    .ud-performance-heading { font-size: 30px; line-height: 45px; }
+}
+
+.ud-performance-text {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    color: #FFFFFF;
+    max-width: 640px;
+}
+
+
+/* =========================================================
+   BUTTONS (shared)
+========================================================= */
+.ud-btn {
+    display: inline-block;
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 25px;
+    padding: 15px 30px;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+.ud-btn--red {
+    background-color: #EA353E;
+    border-color: #EE3A43;
+    color: #FFFFFF;
+}
+.ud-btn--red:hover {
+    background-color: transparent;
+    color: #EA353E;
+}
+.ud-btn--blue {
+    background-color: #01529D;
+    border-color: #01529D;
+    border-radius: 30px;
+    color: #FFFFFF;
+}
+.ud-btn--blue:hover {
+    background-color: transparent;
+    color: #01529D;
+}
+.ud-btn-text { pointer-events: none; }
+
+
+/* =========================================================
+   RELATED PRODUCTS
+========================================================= */
+.ud-related-section {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 50px 20px;
+}
+.ud-related-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+.ud-related-heading {
+    font-family: "Poppins", sans-serif;
+    font-size: 60px;
+    font-weight: 600;
+    text-transform: capitalize;
+    line-height: 80px;
+    color: #01529D;
+    text-align: center;
+}
+@media (max-width: 767px) {
+    .ud-related-heading { font-size: 30px; line-height: 45px; }
+}
+
+.ud-related-grid {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px 20px;
+    width: 100%;
+}
+.ud-related-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    flex: 0 1 240px;
+    max-width: 240px;
+    text-align: center;
+}
+.ud-related-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+
+/* =========================================================
+   BOTTOM CTA
+========================================================= */
+.ud-cta-banner {
+    display: flex;
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #01529D;
+}
+.ud-cta-inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+@media (max-width: 767px) {
+    .ud-cta-inner { min-height: 400px; padding: 30px 20px; }
+}
+
+.ud-cta-heading {
+    font-family: "Poppins", sans-serif;
+    font-size: 70px;
+    font-weight: 700;
+    text-transform: capitalize;
+    line-height: 80px;
+    color: #FFFFFF;
+}
+@media (max-width: 767px) {
+    .ud-cta-heading { font-size: 30px; line-height: 45px; }
+}
+
+.ud-cta-text {
+    max-width: 48%;
+    margin: 0 auto;
+    padding: 0 10px 10px;
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #FFFFFF;
+}
+@media (max-width: 767px) {
+    .ud-cta-text { max-width: 100%; }
+}

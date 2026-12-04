@@ -194,6 +194,9 @@
     font-size: 16px;
     font-weight: 400;
     color: #0E0E0F;
+    width: 80%;
+    text-align: center;
+    margin: 0 auto;
 }
 
 
@@ -606,6 +609,9 @@
         grid-template-columns: 1fr;
         gap: 30px;
     }
+   .ud-icon-box-desc {
+     max-width: 100%;
+  }
 }
 
 .top-title h1{

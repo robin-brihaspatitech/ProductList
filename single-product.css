@@ -31,7 +31,7 @@
 .ud-product p:last-child { margin-bottom: 0; }
 .ud-product a { text-decoration: none; }
 
-.ud-product-content { width: 100%; overflow-x: hidden; }
+.ud-product-content { width: 100%; overflow-x: hidden; overflow-x: clip;}
 
 /* generic "boxed" helper: centers content and caps its width */
 .ud-boxed {
@@ -49,7 +49,7 @@
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    align-items: stretch;
+    align-items: flex-start;
     max-width: 1300px;
     margin: 0 auto;
 }
@@ -67,9 +67,12 @@
     padding: 40px 20px 30px;
     /* background-color: #F0F0F0; */
     text-align: center;
+    position: sticky;
+    top: 42px;                    /* match your sticky header height, +32px if the WP admin bar is visible */
+    align-self: flex-start; 
 }
 @media (max-width: 767px) {
-    .ud-gallery-col { width: 100%; }
+    .ud-gallery-col { width: 100%;position: static; }
 }
 
 .ud-gallery-image-wrap { width: 100%; display: flex; justify-content: center; }
@@ -162,6 +165,16 @@
 .ud-trust-item {
     display: flex;
     min-width: 0;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.06);
+    border: 1px solid #f0f0f0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.ud-trust-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.1);
 }
 
 .ud-icon-box {

@@ -43,13 +43,15 @@
 
 
 /* =========================================================
-   TOP ROW — gallery (left) + hero banner (right)
+   TOP ROW — gallery (left) + nutrition (right)
 ========================================================= */
 .ud-top-row {
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
-    width: 100%;
+    align-items: stretch;
+    max-width: 1300px;
+    margin: 0 auto;
 }
 @media (max-width: 767px) {
     .ud-top-row { flex-direction: column; }
@@ -63,7 +65,7 @@
     align-items: center;
     width: 50%;
     padding: 40px 20px 30px;
-    background-color: #F0F0F0;
+    /* background-color: #F0F0F0; */
     text-align: center;
 }
 @media (max-width: 767px) {
@@ -78,14 +80,21 @@
 }
 
 .ud-gallery-title {
-    margin-top: 20px;
+    margin-top: 26px !important;
     font-family: "Poppins", sans-serif;
     font-size: 35px;
     font-weight: 700;
     color: #01529D;
 }
 
-.ud-gallery-button:empty { display: none; }
+.ud-gallery-desc {
+    font-family: "Roboto", sans-serif;
+    font-size: 16px;
+    color: #0E0E0F;
+    margin: 15px auto 20px;
+    max-width: 80%;
+    line-height: 1.5;
+}
 
 .ud-gallery-arrows {
     display: flex;
@@ -112,43 +121,23 @@
     color: #fff;
 }
 
-/* -- hero column -- */
-.ud-hero-col {
+/* -- nutrition column -- */
+.ud-nutrition-col {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
     width: 50%;
-    padding: 60px 20px;
-    background-color: #01529D;
-    text-align: center;
+    padding: 10px 40px;
+    background-color: #FFFFFF;
+    text-align: left;
 }
 @media (max-width: 767px) {
-    .ud-hero-col { width: 100%; padding: 40px 20px; }
+    .ud-nutrition-col { width: 100%; padding: 20px; }
 }
 
-.ud-hero-heading {
-    font-family: "Poppins", sans-serif;
-    font-size: 60px;
-    font-weight: 600;
-    line-height: 64px;
-    color: #FFFFFF;
-}
-@media (max-width: 767px) {
-    .ud-hero-heading { font-size: 35px; line-height: 42px; }
-}
-
-.ud-hero-col {
-    font-family: "Roboto", sans-serif;
-    font-size: 16px;
-    font-weight: 400;
-    color: #FFFFFF ;
-    
-}
-.ud-hero-col p{
-    max-width: 560px;
-    color: #FFFFFF ;
+.ud-nutrition-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 
 /* =========================================================
@@ -162,10 +151,9 @@
 }
 
 .ud-trust-row-inner {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 40px 20px;
+      display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px 30px;
     width: 100%;
     max-width: 1300px;
     margin: 0 auto;
@@ -173,7 +161,7 @@
 
 .ud-trust-item {
     display: flex;
-    flex: 1 1 280px;
+    min-width: 0;
 }
 
 .ud-icon-box {
@@ -212,20 +200,6 @@
 /* =========================================================
    NUTRITION FACTS
 ========================================================= */
-.ud-nutrition-section {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    padding: 50px 20px 30px;
-}
-.ud-nutrition-inner {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 1300px;
-    margin: 0 auto;
-}
-
 .ud-divider { width: 100%; border: none; }
 .ud-divider--thin  { border-top: 1px solid #0000003D; margin: 0 0 15px 0; }
 .ud-divider--thick { border-top: 2px solid #000000; margin: 15px 0; }
@@ -254,8 +228,9 @@
 }
 .ud-nutrition-table {
     width: 100%;
-    min-width: 600px;
+    min-width: 400px;
     border-collapse: collapse;
+    table-layout: fixed;
 }
 .ud-nutrition-th {
     text-align: left;
@@ -283,7 +258,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 40px 20px 20px;
+    padding: 40px 40px 40px;
 }
 .ud-business-section { padding: 40px 20px 60px; }
 
@@ -617,4 +592,34 @@
 }
 @media (max-width: 767px) {
     .ud-cta-text { max-width: 100%; }
+    .ud-product img {
+    max-height: 238px;
+    }
+   .ud-gallery-title{
+    font-size:28px;
+   }
+   .ud-gallery-desc{
+     max-width:100%
+
+   }
+   .ud-trust-row-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+.top-title h1{
+    text-align: center !important;
+    padding-bottom: 20px !important;
+}
+
+.ud-faq-inner{
+    border: 1px solid black;
+    padding: 20px;
+}
+
+.ud-business-inner{
+            border: 1px solid black;
+    padding: 20px;
+
 }

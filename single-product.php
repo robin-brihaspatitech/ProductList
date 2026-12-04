@@ -5,7 +5,7 @@
  *
  * DYNAMIC per product:
  *   1. Image gallery slider   -> .ud-gallery-image-wrap / .ud-gallery-slider   (WooCommerce product images)
- *   2. Nutrition Facts table  -> .ud-nutrition-section                        (custom fields, see inc/nutrition-meta-box.php)
+ *   2. Nutrition Facts table  -> .ud-nutrition-col                            (custom fields, see inc/nutrition-meta-box.php)
  *   3. Related products strip -> .ud-related-grid                            (WooCommerce related products)
  *
  * Everything else is intentionally hardcoded/static, per spec — including the
@@ -98,9 +98,17 @@ while (have_posts()) :
 
             <!-- =========================================================
 			     TOP ROW
-			     Left col: gallery image [DYNAMIC] + heading/button [STATIC]
-			     Right col: blue banner text [STATIC]
+			     Left col: gallery image + description
+			     Right col: nutrition facts
 			========================================================== -->
+
+<div class="top-title">
+
+              <h1 class="ud-gallery-title">
+                        <?php echo esc_html(get_the_title()); ?>
+                    </h1>
+
+                    </div>
             <div class="ud-top-row">
                 <div class="ud-gallery-col">
 
@@ -115,13 +123,12 @@ while (have_posts()) :
                     </div>
 
                     <h1 class="ud-gallery-title">
-                        <?php
-                        // STATIC per spec. Swap to `echo ` for the real product name.
-                        echo esc_html(get_the_title());
-                        ?>
+                        <?php echo esc_html(get_the_title()); ?>
                     </h1>
 
-                    <div class="ud-gallery-button"></div>
+                    <div class="ud-gallery-desc">
+                        <?php echo wp_kses_post($product->get_description()); ?>
+                    </div>
 
                     <div class="ud-gallery-arrows">
                         <span class="ud-gallery-prev" role="button" aria-label="Previous image" tabindex="0">&#10094;</span>
@@ -130,8 +137,149 @@ while (have_posts()) :
 
                 </div>
 
-                <div class="ud-hero-col">
-                    <?php echo wp_kses_post($product->get_description()); ?>
+                <div class="ud-nutrition-col">
+                    <div class="ud-nutrition-inner">
+
+
+                        <h3 class="ud-section-heading">Nutritional Facts</h3>
+
+                        <div class="ud-divider ud-divider--thick"></div>
+
+                        <div class="ud-nutrition-summary">
+                            <p>Nutritional information may change. Variations may occur due to formula and ingredient changes.</p>
+                            <ol>
+                                <?php
+                                $fact_rows = array(
+                                    '_nutrition_serving_size'           => $n['serving_size'],
+                                    '_nutrition_servings_per_container' => $n['servings_per_container'],
+                                    '_nutrition_vitamin_d'              => $n['vitamin_d'],
+                                    '_nutrition_iron'                   => $n['iron'],
+                                    '_nutrition_calcium'                => $n['calcium'],
+                                    '_nutrition_potassium'              => $n['potassium'],
+                                );
+
+                                foreach ($fact_rows as $label_key => $value) :
+                                    $label = ud_get_nutrition_label($label_key, $pid);
+                                    $value = is_string($value) ? trim($value) : $value;
+
+                                    if ('' === trim((string) $label) || '' === (string) $value) {
+                                        continue;
+                                    }
+                                ?>
+                                    <li><?php echo esc_html($label); ?>: <?php echo esc_html($value); ?></li>
+                                <?php endforeach; ?>
+                            </ol>
+
+                            <?php
+                            $ingredients_label = ud_get_nutrition_label('_nutrition_ingredients', $pid);
+                            $ingredients_value = isset($n['ingredients']) ? trim((string) $n['ingredients']) : '';
+                            if ('' !== $ingredients_label && '' !== $ingredients_value) :
+                            ?>
+                                 <p><strong><?php echo esc_html(strtoupper($ingredients_label)); ?>: </strong><?php echo wp_kses_post($ingredients_value); ?></p>
+                            <?php endif; ?>
+
+                            <p>* Servings per container may vary based on the size of the container.</p>
+
+                            <?php
+                            $upc_label = ud_get_nutrition_label('_nutrition_upc', $pid);
+                            $upc_value = isset($n['upc']) ? trim((string) $n['upc']) : '';
+                            if ('' !== $upc_label && '' !== $upc_value) :
+                            ?>
+                                <p><strong><?php echo esc_html($upc_label); ?>:</strong> <?php echo esc_html($upc_value); ?></p>
+                            <?php endif; ?>
+
+                            <?php
+                            $extra_facts = get_post_meta($pid, '_nutrition_extra_facts', true);
+                            if (is_array($extra_facts) && ! empty($extra_facts)) :
+                            ?>
+                                <ul class="ud-nutrition-extra-list">
+                                    <?php foreach ($extra_facts as $row) :
+                                        $label = isset($row['label']) ? trim((string) $row['label']) : '';
+                                        $value = isset($row['value']) ? trim((string) $row['value']) : '';
+                                        if ('' === $label || '' === $value) {
+                                            continue;
+                                        }
+                                    ?>
+                                        <li><strong><?php echo esc_html($label); ?>:</strong> <?php echo esc_html($value); ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endif; ?>
+                        </div>
+
+                        <h3 class="ud-section-heading">Amount Per Serving</h3>
+
+                        <div class="ud-divider ud-divider--thick"></div>
+
+                        <div class="ud-nutrition-table-wrap">
+                            <table class="ud-nutrition-table">
+                                <thead>
+                                    <tr>
+                                        <?php
+                                        $cal_label = ud_get_nutrition_label('_nutrition_calories', $pid);
+                                        $cal_value = isset($n['calories']) ? trim((string) $n['calories']) : '';
+                                        $fat_label = ud_get_nutrition_label('_nutrition_fat_calories', $pid);
+                                        $fat_value = isset($n['fat_calories']) ? trim((string) $n['fat_calories']) : '';
+                                        ?>
+                                        <?php if ('' !== $cal_label && '' !== $cal_value) : ?>
+                                            <th class="ud-nutrition-th"><?php echo esc_html($cal_label); ?> <?php echo esc_html($cal_value); ?></th>
+                                        <?php endif; ?>
+                                        <?php if ('' !== $fat_label && '' !== $fat_value) : ?>
+                                            <th class="ud-nutrition-th"><?php echo esc_html($fat_label); ?> <?php echo esc_html($fat_value); ?></th>
+                                        <?php endif; ?>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                    $rows = array(
+                                        '_nutrition_total_fat'    => array('amount' => $n['total_fat'], 'dv' => $n['total_fat_dv']),
+                                        '_nutrition_sat_fat'      => array('amount' => $n['sat_fat'], 'dv' => $n['sat_fat_dv']),
+                                        '_nutrition_trans_fat'    => array('amount' => $n['trans_fat'], 'dv' => ''),
+                                        '_nutrition_cholesterol'  => array('amount' => $n['cholesterol'], 'dv' => $n['cholesterol_dv']),
+                                        '_nutrition_sodium'       => array('amount' => $n['sodium'], 'dv' => $n['sodium_dv']),
+                                        '_nutrition_total_carb'   => array('amount' => $n['total_carb'], 'dv' => $n['total_carb_dv']),
+                                        '_nutrition_fiber'        => array('amount' => $n['fiber'], 'dv' => $n['fiber_dv']),
+                                        '_nutrition_sugars'       => array('amount' => $n['sugars'], 'dv' => ''),
+                                        '_nutrition_added_sugars' => array('amount' => $n['added_sugars'], 'dv' => $n['added_sugars_dv']),
+                                        '_nutrition_protein'      => array('amount' => $n['protein'], 'dv' => ''),
+                                    );
+
+                                    foreach ($rows as $label_key => $data) :
+                                        $label  = ud_get_nutrition_label($label_key, $pid);
+                                        $amount = is_string($data['amount']) ? trim($data['amount']) : $data['amount'];
+                                        $dv     = is_string($data['dv']) ? trim($data['dv']) : $data['dv'];
+
+                                        if ('' === trim((string) $label) && '' === (string) $amount) {
+                                            continue;
+                                        }
+                                    ?>
+                                        <tr>
+                                            <td class="ud-nutrition-td"><?php echo esc_html($label); ?> </td>
+                                            <td class="ud-nutrition-td"><?php echo esc_html($amount); ?></td>
+                                        </tr>
+                                    <?php endforeach; ?>
+
+                                    <?php
+                                    $extra_serving = get_post_meta($pid, '_nutrition_extra_serving', true);
+                                    if (is_array($extra_serving) && ! empty($extra_serving)) :
+                                        foreach ($extra_serving as $row) :
+                                            $label = isset($row['label']) ? trim((string) $row['label']) : '';
+                                            $value = isset($row['value']) ? trim((string) $row['value']) : '';
+                                            if ('' === $label || '' === $value) {
+                                                continue;
+                                            }
+                                    ?>
+                                            <tr>
+                                                <td class="ud-nutrition-td"><?php echo esc_html($label); ?> <?php echo esc_html($value); ?></td>
+                                                <td class="ud-nutrition-td"></td>
+                                            </tr>
+                                    <?php
+                                        endforeach;
+                                    endif;
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -187,168 +335,8 @@ while (have_posts()) :
             </div>
 
             <!-- =========================================================
-			     NUTRITION FACTS  [DYNAMIC]
-			========================================================== -->
-            <div class="ud-nutrition-section">
-                <div class="ud-nutrition-inner">
-
-                    <div class="ud-divider ud-divider--thin"></div>
-
-                    <h3 class="ud-section-heading">Nutritional Facts</h3>
-
-                    <div class="ud-divider ud-divider--thick"></div>
-
-                    <div class="ud-nutrition-summary">
-                        <p>Nutritional information may change. Variations may occur due to formula and ingredient changes.</p>
-                        <ol>
-                            <?php
-                            $fact_rows = array(
-                                '_nutrition_serving_size'           => $n['serving_size'],
-                                '_nutrition_servings_per_container' => $n['servings_per_container'],
-                                '_nutrition_vitamin_d'              => $n['vitamin_d'],
-                                '_nutrition_iron'                   => $n['iron'],
-                                '_nutrition_calcium'                => $n['calcium'],
-                                '_nutrition_potassium'              => $n['potassium'],
-                            );
-
-                            foreach ($fact_rows as $label_key => $value) :
-                                $label = ud_get_nutrition_label($label_key, $pid);
-                                $value = is_string($value) ? trim($value) : $value;
-
-                                // Skip if label or value is empty.
-                                if ('' === trim((string) $label) || '' === (string) $value) {
-                                    continue;
-                                }
-                            ?>
-                                <li><?php echo esc_html($label); ?>: <?php echo esc_html($value); ?></li>
-                            <?php endforeach; ?>
-                        </ol>
-
-                        <?php
-                        $ingredients_label = ud_get_nutrition_label('_nutrition_ingredients', $pid);
-                        $ingredients_value = isset($n['ingredients']) ? trim((string) $n['ingredients']) : '';
-                        if ('' !== $ingredients_label && '' !== $ingredients_value) :
-                        ?>
-                             <p><strong><?php echo esc_html(strtoupper($ingredients_label)); ?>: </strong><?php echo wp_kses_post($ingredients_value); ?></p>
-                        <?php endif; ?>
-
-                        <p>* Servings per container may vary based on the size of the container.</p>
-
-                        <?php
-                        $upc_label = ud_get_nutrition_label('_nutrition_upc', $pid);
-                        $upc_value = isset($n['upc']) ? trim((string) $n['upc']) : '';
-                        if ('' !== $upc_label && '' !== $upc_value) :
-                        ?>
-                            <p><strong><?php echo esc_html($upc_label); ?>:</strong> <?php echo esc_html($upc_value); ?></p>
-                        <?php endif; ?>
-
-                        <?php
-                        // Extra rows for the Nutritional Facts section.
-                        $extra_facts = get_post_meta($pid, '_nutrition_extra_facts', true);
-                        if (is_array($extra_facts) && ! empty($extra_facts)) :
-                        ?>
-                            <ul class="ud-nutrition-extra-list">
-                                <?php foreach ($extra_facts as $row) :
-                                    $label = isset($row['label']) ? trim((string) $row['label']) : '';
-                                    $value = isset($row['value']) ? trim((string) $row['value']) : '';
-                                    if ('' === $label || '' === $value) {
-                                        continue;
-                                    }
-                                ?>
-                                    <li><strong><?php echo esc_html($label); ?>:</strong> <?php echo esc_html($value); ?></li>
-                                <?php endforeach; ?>
-                            </ul>
-                        <?php endif; ?>
-                    </div>
-
-                    <h3 class="ud-section-heading">Amount Per Serving</h3>
-
-                    <div class="ud-divider ud-divider--thick"></div>
-
-                    <div class="ud-nutrition-table-wrap">
-                        <table class="ud-nutrition-table">
-                            <thead>
-                                <tr>
-                                    <?php
-                                    $cal_label = ud_get_nutrition_label('_nutrition_calories', $pid);
-                                    $cal_value = isset($n['calories']) ? trim((string) $n['calories']) : '';
-                                    $fat_label = ud_get_nutrition_label('_nutrition_fat_calories', $pid);
-                                    $fat_value = isset($n['fat_calories']) ? trim((string) $n['fat_calories']) : '';
-                                    ?>
-                                    <?php if ('' !== $cal_label && '' !== $cal_value) : ?>
-                                        <th class="ud-nutrition-th"><?php echo esc_html($cal_label); ?> <?php echo esc_html($cal_value); ?></th>
-                                    <?php endif; ?>
-                                    <?php if ('' !== $fat_label && '' !== $fat_value) : ?>
-                                        <th class="ud-nutrition-th"><?php echo esc_html($fat_label); ?> <?php echo esc_html($fat_value); ?></th>
-                                    <?php endif; ?>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <?php
-                                /*
-					 * Each row: field key => stored value.
-					 * Label comes from the meta box only (no auto-fill).
-					 * Skip the row if label OR value is empty.
-					 */
-                                $rows = array(
-                                    '_nutrition_total_fat'    => $n['total_fat'],
-                                    '_nutrition_sat_fat'      => $n['sat_fat'],
-                                    '_nutrition_trans_fat'    => $n['trans_fat'],
-                                    '_nutrition_cholesterol'  => $n['cholesterol'],
-                                    '_nutrition_sodium'       => $n['sodium'],
-                                    '_nutrition_total_carb'   => $n['total_carb'],
-                                    '_nutrition_fiber'        => $n['fiber'],
-                                    '_nutrition_sugars'       => $n['sugars'],
-                                    '_nutrition_added_sugars' => $n['added_sugars'],
-                                    '_nutrition_protein'      => $n['protein'],
-                                );
-
-                                foreach ($rows as $label_key => $amount) :
-
-                                    $label  = ud_get_nutrition_label($label_key, $pid);
-                                    $amount = is_string($amount) ? trim($amount) : $amount;
-
-                                    // Skip if label or value is empty.
-                                    if ('' === trim((string) $label) && '' === (string) $amount) {
-                                        continue;
-                                    }
-                                ?>
-                                    <tr>
-                                        <td class="ud-nutrition-td"><?php echo esc_html($label); ?></td>
-                                        <td class="ud-nutrition-td"><?php echo esc_html($amount); ?></td>
-                                    </tr>
-                                <?php endforeach; ?>
-
-                                <?php
-                                // Extra rows for Amount Per Serving.
-                                $extra_serving = get_post_meta($pid, '_nutrition_extra_serving', true);
-                                if (is_array($extra_serving) && ! empty($extra_serving)) :
-                                    foreach ($extra_serving as $row) :
-                                        $label = isset($row['label']) ? trim((string) $row['label']) : '';
-                                        $value = isset($row['value']) ? trim((string) $row['value']) : '';
-                                        if ('' === $label || '' === $value) {
-                                            continue;
-                                        }
-                                ?>
-                                        <tr>
-                                            <td class="ud-nutrition-td"><?php echo esc_html($label); ?></td>
-                                            <td class="ud-nutrition-td"><?php echo esc_html($value); ?></td>
-                                        </tr>
-                                <?php
-                                    endforeach;
-                                endif;
-                                ?>
-                            </tbody>
-                        </table>
-                    </div>
-
-                </div>
-            </div>
-
-
-            <!-- =========================================================
 			     PRODUCT QUALITY FAQ (static)
-			========================================================== -->
+		
             <div class="ud-faq-section">
                 <div class="ud-faq-inner">
                     <h3 class="ud-section-heading">Product Quality</h3>
@@ -407,6 +395,7 @@ while (have_posts()) :
                     </div>
                 </div>
             </div>
+            	========================================================== -->
 
             <!-- =========================================================
 			     BUSINESS INQUIRIES (static)
@@ -442,7 +431,7 @@ while (have_posts()) :
 
             <!-- =========================================================
 			     EMPLOYMENT (static)
-			========================================================== -->
+
             <div class="ud-employment-section">
                 <div class="ud-employment-inner">
                     <h2 class="ud-section-heading-lg">Employment</h2>
@@ -450,33 +439,8 @@ while (have_posts()) :
                     <p class="ud-employment-text">For employment opportunities, you may contact the United Dairy location of your choice or the local State Department of Employment Security. Applications are accepted only if there is a current job opening.</p>
                 </div>
             </div>
-
-            <!-- =========================================================
-			     RECOVERY BANNER (static)
-			========================================================== -->
-            <div class="ud-recovery-row">
-                <div class="ud-recovery-text-col">
-                    <h2 class="ud-recovery-heading">Next-Level <br> Healing <br>Starts Here</h2>
-                </div>
-                <div class="ud-recovery-image-col">
-                    <img class="ud-recovery-image" decoding="async" width="416" height="427" src="https://dev.uniteddairymilk.com/wp-content/uploads/2026/02/78253005_2516836411684860_8990738380262211584_n-2.jpg" alt="">
-                </div>
-            </div>
-
-            <!-- =========================================================
-			     PERFORMANCE BANNER (static)
-			========================================================== -->
-            <div class="ud-performance-banner">
-                <div class="ud-performance-inner">
-                    <h2 class="ud-performance-heading">Where Recovery <br> Meets Performance</h2>
-                    <p class="ud-performance-text">At United Dairy, we proudly source milk from trusted local farms, supporting hardworking families and strengthening our community. By choosing local partnerships, we ensure freshness, quality, and sustainability while helping keep jobs close to home and our regional economy thriving.</p>
-                    <a class="ud-btn ud-btn--red" href="/meet-our-farmers/">
-                        <span class="ud-btn-text">Learn More</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- =========================================================
+            			========================================================== -->
+             <!-- =========================================================
 			     RELATED PRODUCTS  [DYNAMIC]
 			========================================================== -->
             <div class="ud-related-section">
@@ -510,6 +474,33 @@ while (have_posts()) :
                     </div>
                 </div>
             </div>
+
+            <!-- =========================================================
+			     RECOVERY BANNER (static)
+			========================================================== -->
+            <div class="ud-recovery-row">
+                <div class="ud-recovery-text-col">
+                    <h2 class="ud-recovery-heading">Next-Level <br> Healing <br>Starts Here</h2>
+                </div>
+                <div class="ud-recovery-image-col">
+                    <img class="ud-recovery-image" decoding="async" width="416" height="427" src="https://dev.uniteddairymilk.com/wp-content/uploads/2026/02/78253005_2516836411684860_8990738380262211584_n-2.jpg" alt="">
+                </div>
+            </div>
+
+            <!-- =========================================================
+			     PERFORMANCE BANNER (static)
+			========================================================== -->
+            <div class="ud-performance-banner">
+                <div class="ud-performance-inner">
+                    <h2 class="ud-performance-heading">Where Recovery <br> Meets Performance</h2>
+                    <p class="ud-performance-text">At United Dairy, we proudly source milk from trusted local farms, supporting hardworking families and strengthening our community. By choosing local partnerships, we ensure freshness, quality, and sustainability while helping keep jobs close to home and our regional economy thriving.</p>
+                    <a class="ud-btn ud-btn--red" href="/meet-our-farmers/">
+                        <span class="ud-btn-text">Learn More</span>
+                    </a>
+                </div>
+            </div>
+
+           
 
             <!-- =========================================================
 			     BOTTOM CTA (static)

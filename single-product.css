@@ -167,7 +167,7 @@
     min-width: 0;
     background-color: #ffffff;
     padding: 30px 20px;
-    border: 1px solid #f0f0f0;
+    border: 2px solid #f0f0f0;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .ud-trust-item:hover {
@@ -207,7 +207,7 @@
     color: #0E0E0F;
     width: 80%;
     text-align: center;
-    margin: 0 auto;
+    margin:12px auto 0 !important
 }
 
 
